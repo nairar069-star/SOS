@@ -4,7 +4,7 @@ import Rules from "./Rules";
 export default function GameSetup({onGameSetup}) {
 
   const [showRules, setShowRules] = useState(false);
-  const [selectedSymbol, setSelectedSymbol] = useState("X");
+  const [selectedSymbol, setSelectedSymbol] = useState("S");
 
   const handleStart = (mode) => {
     onGameSetup(mode, selectedSymbol);
@@ -34,7 +34,7 @@ export default function GameSetup({onGameSetup}) {
 
           <div className='bg-primary-dark rounded-xl p-2 mb-4'>
             <div className='grid grid-cols-2 gap-2'>
-              <button onClick={() => setSelectedSymbol("X")} className={`h-16 rounded-lg transition-all duration-200 ${selectedSymbol === "X" ? "bg-primary-light" : "bg-transparent hover:bg-primary-light"}`}>
+              <button onClick={() => setSelectedSymbol("S")} className={`h-16 rounded-lg transition-all duration-200 ${selectedSymbol === "S" ? "bg-primary-light" : "bg-transparent hover:bg-primary-light"}`}>
 
                 <div className={`size-8 mx-auto ${selectedSymbol === "X" ? "cell-x" : "cell-x-outline"}`}></div>
               </button>

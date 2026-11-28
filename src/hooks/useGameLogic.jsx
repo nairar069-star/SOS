@@ -96,13 +96,14 @@ const minimax = (
 
 
 export const useGameLogic = (gameMode, playerSymbol) => {
-  const [board, setBoard] = useLocalStorage("mega-tic-tac-toe-board", Array(9).fill(null));
-  const [currentPlayer, setCurrentPlayer] = useLocalStorage("mega-tic-tac-toe-player", "X")
+  const [board, setBoard] = useLocalStorage("SOS-board", Array(8 * 8).fill(null));
+  const [currentPlayer, setCurrentPlayer] = useLocalStorage("SOS-player", "S")
+  const [selectedSymbol, setSelectedSymbol] = useState("S");
   const [winner,setWinner] = useState(null);
   const [winningLine,setWinningLine] = useState(null);
   const [gameStatus,setGameStatus] = useState("playing");
 
-  const cpuSymbol = playerSymbol == "X" ? "O" : "X";
+  const cpuSymbol = playerSymbol == "S" ? "O" : "S";
 
   useEffect(() => {
     const checkWinner = () => {
@@ -131,18 +132,20 @@ export const useGameLogic = (gameMode, playerSymbol) => {
     checkWinner();
   }, [board]);
 
-  const makeMove = useCallback((index) => {
+
+  const makeMove = useCallback((index, overrideSymbol) => {
     if (board[index] !== null || gameStatus !== "playing") return;
 
+    const symbolToPlace = overrideSymbol ?? selectedSymbol;
     const newBoard = [...board];
-    newBoard[index] = currentPlayer;
+    newBoard[index] = symbolToPlace;
     setBoard(newBoard);
-    setCurrentPlayer(currentPlayer == "X" ? "O" : "X");
-  }, [board,gameStatus, currentPlayer, setBoard,setCurrentPlayer]);
+    setCurrentPlayer(currentPlayer == "S" ? "O" : "S");
+  }, [board,gameStatus, currentPlayer, setBoard,setCurrentPlayer, selectedSymbol]);
 
   //AI moves
   useEffect(() => {
-  if (
+  if (  
     gameMode === "solo" &&
     currentPlayer === cpuSymbol &&
     gameStatus === "playing"
@@ -155,7 +158,8 @@ export const useGameLogic = (gameMode, playerSymbol) => {
       );
 
       if (bestMove !== -1) {
-        makeMove(bestMove);
+        const aiSymbol = Math.random() <0.5 ? "S" : "O";
+        makeMove(bestMove, aiSymbol);
       }
     }, 600);
 
@@ -172,9 +176,9 @@ export const useGameLogic = (gameMode, playerSymbol) => {
 ]);
 
   const resetGame = () => {
-    const newBoard = Array(9).fill(null);
+    const newBoard = Array(8 * 8).fill(null);
     setBoard(newBoard);
-    setCurrentPlayer("X");
+    setCurrentPlayer("S");
     setWinner(null); 
     setWinningLine(null);
     setGameStatus("playing");
@@ -186,7 +190,7 @@ export const useGameLogic = (gameMode, playerSymbol) => {
     }
   };
 
-  return {board, currentPlayer, winner, winningLine, gameStatus, makeMove, resetGame, restartGame}
+  return {board, currentPlayer, winner, winningLine, gameStatus, makeMove, resetGame, restartGame, setSelectedSymbol, selectedSymbol}
 }
 
 const getBestMove = (board, aiSymbol, humanSymbol) => {
