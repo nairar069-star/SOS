@@ -17,6 +17,83 @@ const WINNING_COMBINATIONS = [
   [2, 4, 6],
 ];
 
+const checkWinner = (board) => {
+  for (let combination of WINNING_COMBINATIONS) {
+    const [a, b, c] = combination;
+
+    if (
+      board[a] &&
+      board[a] === board[b] &&
+      board[a] === board[c]
+    ) {
+      return board[a];
+    }
+  }
+
+  return null;
+};
+
+const minimax = (
+  board,
+  depth,
+  isMaximizing,
+  aiSymbol,
+  humanSymbol,
+  alpha,
+  beta
+) => {
+  const winner = checkWinner(board);
+
+  if (winner === aiSymbol) return 10 - depth;
+  if (winner === humanSymbol) return depth - 10;
+
+  const availableMoves = board
+    .map((cell, index) => cell === null ? index : null)
+    .filter(index => index !== null);
+
+  if (availableMoves.length === 0) return 0;
+
+  if (isMaximizing) {
+    let bestScore = -Infinity;
+
+    for (let move of availableMoves) {
+      const newBoard = [...board];
+      newBoard[move] = aiSymbol;
+
+      const score = minimax(
+        newBoard, depth + 1, false,
+        aiSymbol, humanSymbol, alpha, beta
+      );
+
+      bestScore = Math.max(bestScore, score);
+      alpha = Math.max(alpha, bestScore);
+
+      if (beta <= alpha) break;
+    }
+
+    return bestScore;
+  } else {
+    let bestScore = Infinity;
+
+    for (let move of availableMoves) {
+      const newBoard = [...board];
+      newBoard[move] = humanSymbol;
+
+      const score = minimax(
+        newBoard, depth + 1, true,
+        aiSymbol, humanSymbol, alpha, beta
+      );
+
+      bestScore = Math.min(bestScore, score);
+      beta = Math.min(beta, bestScore);
+
+      if (beta <= alpha) break;
+    }
+
+    return bestScore;
+  }
+};
+
 
 export const useGameLogic = (gameMode, playerSymbol) => {
   const [board, setBoard] = useLocalStorage("mega-tic-tac-toe-board", Array(9).fill(null));
@@ -65,18 +142,34 @@ export const useGameLogic = (gameMode, playerSymbol) => {
 
   //AI moves
   useEffect(() => {
-    if (gameMode === "solo" && currentPlayer === cpuSymbol && gameStatus === "playing") {
-      const timer = setTimeout(() => {
+  if (
+    gameMode === "solo" &&
+    currentPlayer === cpuSymbol &&
+    gameStatus === "playing"
+  ) {
+    const timer = setTimeout(() => {
+      const bestMove = getBestMove(
+        board,
+        cpuSymbol,
+        playerSymbol
+      );
 
-        const bestMove = getBestMove(board, cpuSymbol, playerSymbol, makeMove)
-        if (bestMove !== -1) {
-          makeMove(bestMove);
-        }
-      }, 500);
-    }
-  }, [currentPlayer,gameMode, gameStatus, board
-    , cpuSymbol, playerSymbol, makeMove
-  ])
+      if (bestMove !== -1) {
+        makeMove(bestMove);
+      }
+    }, 600);
+
+    return () => clearTimeout(timer);
+  }
+}, [
+  currentPlayer,
+  gameMode,
+  gameStatus,
+  board,
+  cpuSymbol,
+  playerSymbol,
+  makeMove
+]);
 
   const resetGame = () => {
     const newBoard = Array(9).fill(null);

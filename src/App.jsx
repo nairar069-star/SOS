@@ -45,7 +45,7 @@ export default function App() {
   }
 
   const handleRestart = () => {
-    resetGame()
+    restartGame()
   }
 
   if (!gameStarted) {

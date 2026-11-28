@@ -43,8 +43,6 @@ export default function GameBoard({board, currentPlayer, onCellClick, onRestart,
   return baseClass;
 };
 
-    
-
   const getPlayerLabel = (Symbol) => {
     if (gameMode === "solo") {
       if (Symbol === playerSymbol) {
