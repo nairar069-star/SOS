@@ -20,7 +20,7 @@ export default function GameBoard({board, currentPlayer, onCellClick, onRestart,
   }
 
   const getCellClass = (index) => {
-  let baseClass = "w-full aspect-square bg-primary-light rounded-2xl cursor-pointer transition-all duration-200 hover:shadow-lg transform hover:scale-105 flex items-center justify-center";
+  let baseClass = "w-full aspect-square bg-primary-orange rounded-2xl cursor-pointer transition-all duration-200 hover:shadow-lg transform hover:scale-105 flex items-center justify-center";
 
   if (winningLine && winningLine.includes(index)) {
     baseClass += board[index] === "X"
@@ -62,7 +62,7 @@ export default function GameBoard({board, currentPlayer, onCellClick, onRestart,
         <div className='size-8 cell-o'></div>
         </div>
 
-        <div className='bg-primary-light px-4 py-2 rounded-xl flex items-center space-x-2'>
+        <div className='bg-primary-dark px-4 py-2 rounded-xl flex items-center space-x-2'>
 
           <span className='text-primary-silver text-sm font-bold tracking-wide'>
             To Play
@@ -72,7 +72,7 @@ export default function GameBoard({board, currentPlayer, onCellClick, onRestart,
           </div>
         </div>
 
-        <button className='bg-primary-silver py-2 px-4 rounded-xl flex items-center justify-center transition-all duration-200 transform hover:scale-105' onClick={onRestart}>Restart</button>
+        <button className='bg-primary-white py-2 px-4 rounded-xl flex items-center justify-center transition-all duration-200 transform hover:scale-105' onClick={onRestart}>Restart</button>
       </div>
 
       <div className='grid grid-cols-3 gap-4 mb-6'>

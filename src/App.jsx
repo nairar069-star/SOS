@@ -53,7 +53,7 @@ export default function App() {
   }
 
 
-  return <div className="min-h-screen bg-primary-dark font-outfit flex items-center justify-center">
+  return <div className="min-h-screen bg-primary-light font-outfit flex items-center justify-center">
     <div className='container mx-auto px-4 py-8 max-w-md'>
       <GameBoard board={board} currentPlayer={currentPlayer} onCellClick={makeMove} onRestart={handleRestart} gameMode={gameMode} playerSymbol={playerSymbol} scores ={scores} winningLine={winningLine}/>
 
