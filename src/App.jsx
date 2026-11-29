@@ -8,7 +8,7 @@ import { useGameLogic } from './hooks/useGameLogic';
 
 export default function App() {
   const [gameMode, setGameMode] = useState(null);
-  const [playerSymbol, setPlayerSymbol] = useState("X");
+  const [playerSymbol, setPlayerSymbol] = useState("S");
   const [gameStarted, setGameStarted] = useState(true);
 
   const [scores, setScores] = useLocalStorage("mttt-scores", {
@@ -17,7 +17,7 @@ export default function App() {
     ties: 0,
   });
 
-  const {board, currentPlayer, winner, winningLine, gameStatus, makeMove, resetGame, restartGame} = useGameLogic(gameMode,playerSymbol);
+  const {board, currentPlayer, winner, winningLine, gameStatus, makeMove, resetGame, restartGame, selectedSymbol,setSelectedSymbol} = useGameLogic(gameMode,playerSymbol);
 
   
   
@@ -55,7 +55,10 @@ export default function App() {
 
   return <div className="min-h-screen bg-primary-light font-outfit flex items-center justify-center">
     <div className='container mx-auto px-4 py-8 max-w-md'>
-      <GameBoard board={board} currentPlayer={currentPlayer} onCellClick={makeMove} onRestart={handleRestart} gameMode={gameMode} playerSymbol={playerSymbol} scores ={scores} winningLine={winningLine}/>
+      <GameBoard board={board} currentPlayer={currentPlayer} onCellClick={makeMove} onRestart={handleRestart} gameMode={gameMode} playerSymbol={playerSymbol} scores ={scores} winningLine={winningLine}
+      selectedSymbol={selectedSymbol}
+      onSelectSymbol={setSelectedSymbol}
+      />
 
       {(winner || gameStatus == "tie") && (
         <WinModal

@@ -36,7 +36,7 @@ export default function GameSetup({onGameSetup}) {
             <div className='grid grid-cols-2 gap-2'>
               <button onClick={() => setSelectedSymbol("S")} className={`h-16 rounded-lg transition-all duration-200 ${selectedSymbol === "S" ? "bg-primary-light" : "bg-transparent hover:bg-primary-light"}`}>
 
-                <div className={`size-8 mx-auto ${selectedSymbol === "X" ? "cell-x" : "cell-x-outline"}`}></div>
+                <div className={`size-8 mx-auto ${selectedSymbol === "S" ? "cell-x" : "cell-x-outline"}`}></div>
               </button>
 
 

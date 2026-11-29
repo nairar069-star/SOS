@@ -39,6 +39,8 @@ export default function GameBoard({board, currentPlayer, onCellClick, onRestart,
     baseClass += " cursor-pointer hover:shadow-lg hover:scale-105"
   }
 
+  if (hoveredCell === index) console.log(index, selectedSymbol, baseClass);
+
   return baseClass;
 };
 
@@ -58,11 +60,10 @@ export default function GameBoard({board, currentPlayer, onCellClick, onRestart,
       <div className='flex justify-between items-center mb-6'>
         <div className='flex items-center space-x-2'>
         <button type="button" onClick={() => onSelectSymbol?.("S")} className={`size-8 cell-x flex items-center justify-center rounded-md cursor-pointer ${selectedSymbol === "S" ? "ring-2 ring-white scale-105" : "opacity-60"}`}>
-        S
-        </button>
+        </button>   
 
         <button type="button" onClick={() => onSelectSymbol?.("O")} className={`size-8 cell-o flex items-center justify-center rounded-md cursor-pointer ${selectedSymbol === "O" ? "ring-2 ring-white scale-105" : "opacity-60"}`}>
-        O
+        
         </button>
         </div>
 
@@ -72,7 +73,7 @@ export default function GameBoard({board, currentPlayer, onCellClick, onRestart,
             To Play
           </span>
 
-          <div className={`size-6 shrink-0 ${currentPlayer === "X" ? "cell-x" : "cell-o"}`}>
+          <div className={`size-6 shrink-0 ${currentPlayer === "S" ? "cell-x" : "cell-o"}`}>
           </div> 
         </div>
 
@@ -94,9 +95,6 @@ export default function GameBoard({board, currentPlayer, onCellClick, onRestart,
               onMouseEnter={() => handleCellHover(index)}
               onMouseLeave={handleCellLeave}
             >
-              <div className="size-full flex items-center justify-center font-bold text-lg sm:text-xl animate-scale-in">
-                {cell ?? ""}
-              </div>
             </div>
           ))}
         </div>
@@ -107,7 +105,7 @@ export default function GameBoard({board, currentPlayer, onCellClick, onRestart,
 
         <div className='bg-primary-teal rounded-2xl p-4 text-center'>
           <div className='text-primary-dark text-sm font-bold mb-1'>
-            X ({getPlayerLabel("X")})
+            X ({getPlayerLabel("S")})
           </div>
 
           <div className='text-primary-dark text-2xl font-bold'>
