@@ -1,15 +1,51 @@
-import {useState} from 'react'
+import {useEffect, useState} from 'react'
 
 
 export default function GameBoard({board, currentPlayer, onCellClick, onRestart, gameMode, playerSymbol, scores, winningLine, selectedSymbol, onSelectSymbol}) {
   const [hoveredCell, setHoveredCell] = useState(null);
   const SIZE = Math.round(Math.sqrt(board.length)) || 1
 
+  const [cursor,setCursor] = useState(0);
+
+  const placeSymbol = (index, symbol) => {
+    if (board[index] === null) {
+      onSelectSymbol?.(symbol);
+      onCellClick(index, symbol);
+    }
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      const key = e.key;
+
+      if (key.startsWith("Arrow")) {
+        e.preventDefault();
+        setCursor((prev) => {
+          const row = Math.floor(prev / SIZE);
+          const col = prev % SIZE;
+          if (key === "ArrowUp" && row > 0) return prev - SIZE;
+          if (key === "ArrowDown" && row < SIZE - 1) return prev + SIZE;
+          if (key === "ArrowLeft" && col > 0) return prev - 1;
+          if (key === "ArrowRight" && col < SIZE - 1) return prev + 1;
+            return prev;
+
+        });
+        return;
+      }
+
+      const lower = key.toLowerCase();
+      if (lower === "s" || lower === "a") {
+        placeSymbol(cursor, lower.toUpperCase());
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [cursor, board, SIZE, onCellClick, onSelectSymbol]);
 
   const handleCellClick = (index) => {
-    if (board[index] === null) {
-      onCellClick(index);
-    }
+    setCursor(index);
+    placeSymbol(index, selectedSymbol);
   }
 
   const handleCellHover = (index) => {
@@ -39,7 +75,10 @@ export default function GameBoard({board, currentPlayer, onCellClick, onRestart,
     baseClass += " cursor-pointer hover:shadow-lg hover:scale-105"
   }
 
-  if (hoveredCell === index) console.log(index, selectedSymbol, baseClass);
+
+  if (cursor === index) {
+    baseClass += " ring-4 ring-white z-10"
+  }
 
   return baseClass;
 };
