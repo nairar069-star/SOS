@@ -1,7 +1,8 @@
 import {useState} from 'react'
 import Rules from "./Rules";
 
-export default function GameSetup({onGameSetup}) {
+
+export default function GameSetup({onGameSetup, user}) {
 
   const [showRules, setShowRules] = useState(false);
   const [selectedSymbol, setSelectedSymbol] = useState("S");
@@ -29,7 +30,7 @@ export default function GameSetup({onGameSetup}) {
 
         <div className='bg-primary-silver rounded-2xl p-6 mb-6 shadow-lg'>
           <h1 className='text-primary-light text-base font-bold mb-4 text-center tracking-wide'>
-            Homwdy! 
+            Homwdy! {user.username} 
           </h1>
 
           <div className='bg-primary-dark rounded-xl p-2 mb-4'>
@@ -47,7 +48,7 @@ export default function GameSetup({onGameSetup}) {
             </div>
           </div>
           <p className='text-primary-light text-sm text-center opacity-75 font-bold'>
-            Dunno how to play this game? Hit the{""} <button onClick={() => setShowRules (true)} className='text-primary-light underline hover:opacity-100 cursor-pointer'>
+            Dunno how to play this game? Hit the {""} <button onClick={() => setShowRules (true)} className='text-primary-light underline hover:opacity-100 cursor-pointer'>
             rules!
             </button>
           </p>
@@ -63,7 +64,7 @@ export default function GameSetup({onGameSetup}) {
       </div>
 
       {showRules && (
-        <Rules onClose={() => setShowRules()} />
+        <Rules onClose={() => setShowRules(false)} />
       )}
     </div>
   )

@@ -36,6 +36,8 @@ export default function GameBoard({board, currentPlayer, onCellClick, onRestart,
       const lower = key.toLowerCase();
       if (lower === "s" || lower === "a") {
         placeSymbol(cursor, lower.toUpperCase());
+      } else {
+        showAlert("Tekan S untuk S, atau A untuk O");
       }
     };
 
@@ -102,14 +104,13 @@ export default function GameBoard({board, currentPlayer, onCellClick, onRestart,
         </button>   
 
         <button type="button" onClick={() => onSelectSymbol?.("O")} className={`size-8 cell-o flex items-center justify-center rounded-md cursor-pointer ${selectedSymbol === "O" ? "ring-2 ring-white scale-105" : "opacity-60"}`}>
-        
         </button>
         </div>
 
         <div className='bg-primary-dark px-4 py-2 rounded-xl flex items-center space-x-2'>
 
           <span className='text-primary-silver text-sm font-bold tracking-wide'>
-            To Play
+            Last Move
           </span>
 
           <div className={`size-6 shrink-0 ${currentPlayer === "S" ? "cell-x" : "cell-o"}`}>
