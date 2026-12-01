@@ -3,8 +3,8 @@ Helloo, I'm work on my project this game called SOS.com
 This is Classic SOS game on an 8x8 board, built with React, you can play against CPU or a friend (next ship), and customize the look with color themes on sidebar!
 
 ![alt text](Demo.png)
-
-Live demo:
+ 
+Live demo: https://sos-com2.vercel.app/
 
 How to Play:
           1. Take turns placing your S or O on the board
