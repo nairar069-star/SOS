@@ -1,9 +1,8 @@
 
-
 .login,
 .signup,
 .intro {
-  background: #e0e5ec;
+  background: #121a17;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -21,8 +20,9 @@
   padding: 30px;
   width: 320px;
   border-radius: 20px;
-  background-color: #e0e5ec;
-  box-shadow: 10px 10px 20px #a3b1c6, -10px -10px 20px #ffffff;
+  background-color: #121a17;
+  box-shadow: 10px 10px 20px #080d0b,
+              -10px -10px 20px #1c2923;
   text-align: center;
   gap: 20px;
 }
@@ -34,9 +34,11 @@
   padding: 12px 15px;
   border: none;
   border-radius: 12px;
-  background: #e0e5ec;
+  background: #121a17;
+  color: #39ff88;
   font-size: 14px;
-  box-shadow: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff;
+  box-shadow: inset 3px 3px 6px #080d0b,
+              inset -3px -3px 6px #1c2923;
   transition: all 0.3s ease;
 }
 
@@ -44,7 +46,8 @@
 .signup-inset:focus,
 .intro-inset:focus {
   outline: none;
-  box-shadow: inset 2px 2px 5px #a3b1c6, inset -2px -2px 5px #ffffff;
+  box-shadow: inset 2px 2px 5px #080d0b,
+              inset -2px -2px 5px #1c2923;
 }
 
 .login-button,
@@ -54,17 +57,22 @@
   padding: 12px;
   border: none;
   border-radius: 12px;
-  background: #e0e5ec;
+  background: #121a17;
+  color: #39ff88;
   font-size: 15px;
+  font-weight: bold;
   cursor: pointer;
-  box-shadow: 5px 5px 10px #a3b1c6, -5px -5px 10px #ffffff;
+  box-shadow: 5px 5px 10px #080d0b,
+              -5px -5px 10px #1c2923;
   transition: all 0.2s ease-in-out;
 }
 
 .login-button:hover,
 .signup-button:hover,
 .intro-button:hover {
-  box-shadow: inset 2px 2px 5px #a3b1c6, inset -2px -2px 5px #ffffff;
+  color: #39ff88;
+  box-shadow: inset 2px 2px 5px #080d0b,
+              inset -2px -2px 5px #1c2923;
 }
 
 .login-button:active,
@@ -78,9 +86,9 @@
 .intro-title {
   font-size: 30px;
   font-weight: bold;
-  color: #333;
+  color: #39ff88;
   margin-bottom: 20px;
-  text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.1);
+  text-shadow: 0 0 10px rgba(57, 255, 136, 0.2);
 }
 
 .intro-meme {
@@ -93,22 +101,21 @@
 .login-card input,
 .signup-card input,
 .intro-card input {
-  color: #333 !important;
+  color: #39ff88 !important;
 }
 
 .login-card input::placeholder,
 .signup-card input::placeholder,
 .intro-card input::placeholder {
-  color: #8a94a6 !important;
+  color: #6b9b7e !important;
   opacity: 1 !important;
 }
 
 .login-card button,
 .signup-card button,
 .intro-card button {
-  color: #333 !important;
+  color: #39ff88 !important;
 }
-
 
 .hello-gif {
   position: relative;
@@ -116,5 +123,4 @@
   text-align: center;
   height: 120px;
   width: 120px;
-
 }

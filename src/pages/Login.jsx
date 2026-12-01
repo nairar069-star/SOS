@@ -27,7 +27,7 @@ const Login = ({ onLogin, onGoSignup}) => {
         <input 
         type='email'
         className='login-inset'
-        placeholder='kasparov@gmail.com'
+        placeholder='Dont use real @email'
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         />
@@ -35,13 +35,13 @@ const Login = ({ onLogin, onGoSignup}) => {
         <input
         type='password'
         className='login-inset'
-        placeholder='Password'
+        placeholder='just type random password'
         value={password} onChange={(e) => setPassword(e.target.value)}
         />
 
         {error && <p className='text-red-500 text-sm text-center'>{error}</p>}
 
-        <p className='text-primary-dark text-sm text-center opacity-85 font-extrabold'>
+        <p className='text-primary-silver text-sm text-center opacity-85 font-extrabold'>
           Ain't got an account yet? {""}
           <button type='button' onClick={onGoSignup}
           style={{ textDecoration: "underline"}}
@@ -58,6 +58,7 @@ const Login = ({ onLogin, onGoSignup}) => {
 
       </motion.div>
     </div>
+    
   )
 } 
 

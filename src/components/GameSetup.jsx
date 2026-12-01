@@ -10,6 +10,8 @@ export default function GameSetup({onGameSetup, user}) {
   const handleStart = (mode) => {
     onGameSetup(mode, selectedSymbol);
   }
+
+  const kontol = () => {}
   return (
 
     <div className='min-h-screen bg-primary-light flex items-center justify-center px-4'>
@@ -57,9 +59,9 @@ export default function GameSetup({onGameSetup, user}) {
         <div className='space-y-4'>
           <button onClick={() => handleStart("solo")} className='w-full bg-primary-orange text-primary-silver font-bold py-4 px-6 rounded-2xl transition-all duration-200 transform hover:scale-105 hover:shadow-lg text-lg tracking-wide'>NEW GAME (VS CPU)</button>
 
-          <button onClick={() => handleStart("multiplayer")} className='w-full bg-primary-teal text-primary-orange font-bold py-4 px-6 rounded-2xl transition-all duration-200 transform hover:scale-105 hover:shadow-lg text-lg tracking-wide'>NEW GAME (VS PLAYER)</button>
+          <button onClick={() => handleStart("multiplayer")} disabled className='w-full bg-primary-teal text-primary-orange font-bold py-4 px-6 rounded-2xl transition-all duration-200 transform hover:scale-105 hover:shadow-lg text-lg tracking-wide disabled:cursor-not-allowed'>NEW GAME (VS PLAYER)</button>
 
-          <button onClick={() => handleStart("multiplayer")} className='w-full bg-primary-white text-primary-teal font-bold py-4 px-6 rounded-2xl transition-all duration-200 transform hover:scale-105 hover:shadow-lg text-lg tracking-wide'>NEW GAME (ONLINE)</button>
+          <button onClick={() => handleStart("multiplayer")} disabled className='w-full bg-primary-white text-primary-teal font-bold py-4 px-6 rounded-2xl transition-all duration-200 transform hover:scale-105 hover:shadow-lg disabled:cursor-not-allowed text-lg tracking-wide'>NEW GAME (ONLINE)</button>
         </div>
       </div>
 

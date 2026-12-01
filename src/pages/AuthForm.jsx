@@ -29,14 +29,14 @@ const AuthForm = ({ onSignup, onGoLogin}) => {
         </div>
         <input 
         type='email'
-        placeholder='kasparov@gmail.com'
+        placeholder='dont use real email'
         className='signup-inset'
         value={email} onChange={(e) => setEmail(e.target.value)}
         ></input>
 
         <input
         type='password'
-        placeholder='Password'
+        placeholder='dont use real password'
         className='signup-inset'
         value={password} onChange={(e) => setPassword(e.target.value)}
         ></input>
@@ -46,7 +46,7 @@ const AuthForm = ({ onSignup, onGoLogin}) => {
           </p>}
 
         <button className='signup-button' onClick={handleSubmit}>
-          Yes, thats me!
+          After press go to Login
         </button>
 
         <button type='button' onClick={onGoLogin} style=

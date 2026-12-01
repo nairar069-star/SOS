@@ -180,28 +180,28 @@ body {
 
 
 .cell-x {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='32' y='49' text-anchor='middle' font-family='Arial,sans-serif' font-size='54' font-weight='900' fill='%23D3968C'%3ES%3C/text%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='32' y='49' text-anchor='middle' font-family='Arial,sans-serif' font-size='54' font-weight='900' fill='%2385F90F'%3ES%3C/text%3E%3C/svg%3E");
   background-size: 65%;
   background-repeat: no-repeat;
   background-position: center;
 }
 
 .cell-o {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='32' y='49' text-anchor='middle' font-family='Arial,sans-serif' font-size='54' font-weight='900' fill='%23105666'%3EO%3C/text%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='32' y='49' text-anchor='middle' font-family='Arial,sans-serif' font-size='54' font-weight='900' fill='%23FADE36'%3EO%3C/text%3E%3C/svg%3E");
   background-size: 65%;
   background-repeat: no-repeat;
   background-position: center;
 }
 
 .cell-x-outline {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='32' y='49' text-anchor='middle' font-family='Arial,sans-serif' font-size='54' font-weight='900' fill='none' stroke='%23D3968C' stroke-width='2'%3ES%3C/text%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='32' y='49' text-anchor='middle' font-family='Arial,sans-serif' font-size='54' font-weight='900' fill='none' stroke='%2385F90F' stroke-width='2'%3ES%3C/text%3E%3C/svg%3E");
   background-size: 65%;
   background-repeat: no-repeat;
   background-position: center;
 }
 
 .cell-o-outline {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='32' y='49' text-anchor='middle' font-family='Arial,sans-serif' font-size='54' font-weight='900' fill='none' stroke='%23105666' stroke-width='2'%3EO%3C/text%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='32' y='49' text-anchor='middle' font-family='Arial,sans-serif' font-size='54' font-weight='900' fill='none' stroke='%23FADE36' stroke-width='2'%3EO%3C/text%3E%3C/svg%3E");
   background-size: 65%;
   background-repeat: no-repeat;
   background-position: center;
